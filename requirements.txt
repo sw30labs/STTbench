@@ -1,0 +1,18 @@
+# Core dependencies for transcription_cost_compare.py
+matplotlib>=3.5     # cost sweep + plot
+mutagen>=1.45       # audio duration (falls back to ffprobe if absent)
+
+# Real transcription path: hits the OpenAI audio API.
+openai>=1.40        # OpenAI Python SDK
+python-dotenv>=1.0  # load credentials from .env
+
+# Local STT leg of the benchmark — Whisper on Apple MLX (Apple Silicon only).
+mlx-whisper>=0.4    # local Whisper via MLX; downloads model on first run
+
+# Optional — voice separation. Heavy (pulls in torch); GPU strongly recommended.
+# Uncomment to enable the --demucs path.
+# demucs>=4.0
+
+# NOTE: ffmpeg + ffprobe are system binaries, not pip packages. Install via:
+#   macOS:   brew install ffmpeg
+#   Ubuntu:  sudo apt-get install -y ffmpeg
